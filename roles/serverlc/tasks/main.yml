@@ -4,14 +4,15 @@
     name: "{{ item }}"
     state: present
   with_items:
-  - virt-install
-  - virt-viewer
+    - virt-install
+    - virt-viewer
 
 - name: prepare kickstart
   delegate_to: localhost
   template:
-    src=beaker.ks.j2
-    dest=/tmp/beaker.ks
+    src: beaker.ks.j2
+    dest: /tmp/beaker.ks
+    mode: "0644"
 
 - name: query libvirt machines
   virt:
@@ -47,7 +48,6 @@
     line: "{{ item.ip }} {{ item.name }}"
   loop: "{{ network.hosts }}"
 
-
 - name: start server/lab controller after installation
   virt:
     name: "{{ network.hosts[0].name }}"
@@ -57,8 +57,8 @@
   become: false
   delegate_to: localhost
   wait_for:
-    host={{ network.hosts[0].name }}
-    port=22
+    host: "{{ network.hosts[0].name }}"
+    port: 22
 
 # Add the hostname and the ip to the known hosts. The IP can get added if the
 # user logs in via ssh. If we don't keep it in sync, the next time the user

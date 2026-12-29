@@ -1,5 +1,5 @@
 [localsys]
-localhost ansible_connection=local
+localhost ansible_connection=local ansible_python_interpreter=/usr/bin/python3
 
 [serverlc]
 beaker-server-lc.beaker

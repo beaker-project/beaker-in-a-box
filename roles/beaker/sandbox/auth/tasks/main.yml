@@ -1,48 +1,48 @@
 ---
 - name: Install krb
-  become: yes
+  become: true
   tags: krb5
   package:
     name: krb5-workstation
     state: present
 
 - name: Configure kerberos
-  become: yes
+  become: true
   tags: krb5
   template:
     src: krb5.conf.j2
     dest: /etc/krb5.conf
-    mode: 0644
+    mode: "0644"
     owner: root
     group: root
 
 - name: Install sssd package
-  become: yes
+  become: true
   package:
     name: sssd
     state: present
 
 - name: Enable NSS/PAM
-  become: yes
+  become: true
   command: authconfig --enablesssd --enablesssdauth --update
 
 - name: Configure sssd service
-  become: yes
+  become: true
   template:
     src: sssd.conf.j2
     dest: /etc/sssd/sssd.conf
-    mode: 0600
+    mode: "0600"
     owner: root
     group: root
 
 - name: Enable sssd service
-  become: yes
+  become: true
   service:
     name: sssd
-    enabled: yes
+    enabled: true
 
 - name: Make sure sssd is running
-  become: yes
+  become: true
   service:
     name: sssd
     state: started
