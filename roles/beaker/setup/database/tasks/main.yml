@@ -1,54 +1,17 @@
 # This playbook sets the MariaDB SQL server.
 ---
 
-- name: set SCL MariaDB facts on Redhat/CentOS systems
-  set_fact:
-    mysql_service: "rh-mariadb102-mariadb"
-    is_scl_server: true
-    my_cnf_location: "/etc/opt/rh/rh-mariadb102/my.cnf"
-  when: ansible_facts['distribution'] in ("RedHat", "CentOS")
-
-- name: set MariaDB facts on Fedora systems
-  set_fact:
-    mysql_service: "mariadb"
-    is_scl_server: false
-    my_cnf_location: "/etc/my.cnf"
-  when: ansible_facts['distribution'] == "Fedora"
-
 - name: install mariadb-server package
   package:
     name: mariadb-server
     state: present
-  when: not is_scl_server
-
-- name: install SCL
-  package:
-    name: centos-release-scl
-    state: present
-  when: is_scl_server
-
-- name: enable SCL repository
-  command: yum-config-manager --enable rhel-server-rhscl-7-rpms
-  when: is_scl_server
-
-- name: install SCL RH-MariaDB 10.2 package
-  package:
-    name: rh-mariadb102
-    state: present
-  when: is_scl_server
-
-- name: install system-wide wrapper for RH-MariaDB
-  package:
-    name: rh-mariadb102-mariadb-syspaths
-    state: present
-  when: is_scl_server
 
 - name: copy MariaDB config
   copy:
     src: my.cnf
-    dest: "{{ my_cnf_location }}"
+    dest: "/etc/my.cnf"
     owner: root
-    mode: "0600"
+    mode: "0644"
     backup: true
 
 - name: Create the directory /etc/mysql/conf.d
@@ -58,7 +21,7 @@
 
 - name: start sql service and enable the service
   service:
-    name: "{{ mysql_service }}"
+    name: mariadb
     state: started
     enabled: true
 

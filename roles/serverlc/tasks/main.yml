@@ -27,16 +27,16 @@
   command: virt-install
            -n {{ network.hosts[0].name }}
            --location {{ netinstall_url }}
-           --memory 2048
-           --vcpus 2
+           --memory {{ server_memory }}
+           --vcpus {{ server_cpus }}
            --initrd-inject /tmp/beaker.ks
-           --extra-args "ks=file:/beaker.ks ip=dhcp"
-           --os-type Linux
-           --os-variant rhel7
+           --extra-args "inst.ks=file:/beaker.ks ip=dhcp"
+           --os-variant centos-stream9
            --network network={{ network.name }},mac={{ network.hosts[0].mac }}
            --graphics vnc
            --hvm
-           --virt-type kvm
+           --arch {{ server_arch }}
+           --virt-type {{ 'kvm' if server_arch == ansible_facts['architecture'] else 'qemu' }}
            --disk "size=20,pool={{ storage_pool_name }}"
            --check all=on
            --noreboot

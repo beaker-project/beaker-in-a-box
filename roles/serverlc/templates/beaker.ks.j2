@@ -1,16 +1,16 @@
-# Beaker is developed and tested on Red Hat Enterprise Linux 7, but any
+# Beaker is developed and tested on Red Hat Enterprise Linux 9, but any
 # compatible distro should work as well.
 url --url={{ netinstall_url }}
 {% for name, url in kickstart_repos.items() %}
 repo --name={{ name }} --baseurl={{ url }}
 {% endfor %}
-repo --name=beaker-server --baseurl=http://beaker-project.org/yum/server/RedHatEnterpriseLinux7/
+repo --name=beaker-server --baseurl=http://beaker-project.org/yum/server/RedHatEnterpriseLinux9/
 
 # The usual installation stuff. Beaker has no particular requirements here.
-auth --useshadow --enablemd5
 firewall --disable
 firstboot --disable
 clearpart --all --initlabel
+reqpart
 part / --fstype=ext4 --size=2000 --grow
 part /boot --fstype=ext4 --size=500
 part swap --recommended
@@ -20,7 +20,6 @@ keyboard us
 network --hostname={{ network.hosts[0].name }}
 lang en_US.UTF-8
 timezone America/New_York
-install
 zerombr
 poweroff
 

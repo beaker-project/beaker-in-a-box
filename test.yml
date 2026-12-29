@@ -15,7 +15,7 @@
   tasks:
     - name: clone beaker repository
       git:
-        repo: git://git.beaker-project.org/beaker
+        repo: https://github.com/beaker-project/beaker.git
         dest: /tmp/beaker
         track_submodules: true
 

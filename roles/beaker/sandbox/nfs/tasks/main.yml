@@ -23,7 +23,7 @@
     enabled: true
   with_items:
     - rpcbind
-    - nfs
+    - nfs-server
 
 - name: configure local NFS export
   become: true
@@ -36,7 +36,7 @@
   become: true
   delegate_to: localhost
   service:
-    name: nfs
+    name: nfs-server
     state: restarted
 
 - name: Make sure nfs services are running
@@ -46,7 +46,7 @@
     state: started
   with_items:
     - rpcbind
-    - nfs
+    - nfs-server
 
 - name: ensure mountable directory is present
   become: true

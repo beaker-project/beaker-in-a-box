@@ -17,14 +17,14 @@
 
 {{ key }} = {
    {% for d in dicts %}
-   {{ ' = '.join(d.items()[0]) }}
+   {{ ' = '.join((d.items() | list)[0]) }}
    {% endfor %}
 }
 {% endfor %}
 
 [domain_realm]
 {% for d in krb5_config['domain_realm'] %}
-{{ ' = '.join(d.items()[0]) }}
+{{ ' = '.join((d.items() | list)[0]) }}
 {% endfor %}
 
 [kdc]
