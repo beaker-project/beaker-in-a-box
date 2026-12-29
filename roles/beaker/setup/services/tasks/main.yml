@@ -7,7 +7,7 @@
     - beaker-server
     - beaker-lab-controller
     - autofs
-    - MySQL-python
+    - python3-mysqlclient
     - tftp-server
     - mod_ssl
     - libvirt-client

@@ -24,7 +24,7 @@
 
 - name: Enable NSS/PAM
   become: true
-  command: authconfig --enablesssd --enablesssdauth --update
+  command: authselect select sssd --force
 
 - name: Configure sssd service
   become: true

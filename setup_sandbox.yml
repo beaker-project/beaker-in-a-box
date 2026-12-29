@@ -9,13 +9,13 @@
 
   vars:
     user_key: "{{ lookup('file', user_key_path) }}"
-    netinstall_url: http://mirror.centos.org/centos/7/os/x86_64
+    netinstall_url: "http://mirror.stream.centos.org/9-stream/BaseOS/{{ server_arch }}/os"
     kickstart_repos:
-      install: http://mirror.centos.org/centos/7/os/x86_64/
-      updates: http://mirror.centos.org/centos/7/updates/x86_64/
-      extras: http://mirror.centos.org/centos/7/extras/x86_64/
-      cr: http://mirror.centos.org/centos/7/cr/x86_64/
-      beakerclient: http://beaker-project.org/yum/client/CentOS7
+      stream9-baseos: "http://mirror.stream.centos.org/9-stream/BaseOS/{{ server_arch }}/os/"
+      stream9-appstream: "http://mirror.stream.centos.org/9-stream/AppStream/{{ server_arch }}/os/"
+      stream9-crb: "http://mirror.stream.centos.org/9-stream/CRB/{{ server_arch }}/os/"
+      epel9: "http://dl.fedoraproject.org/pub/epel/9/Everything/{{ server_arch }}/"
+      beakerclient: http://beaker-project.org/yum/client/CentOSStream9
     user_distros: []
   vars_files:
     - sandbox_vars.yml

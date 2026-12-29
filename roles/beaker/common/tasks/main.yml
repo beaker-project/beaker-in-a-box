@@ -1,7 +1,7 @@
 ---
-- name: be sure libselinux-python is installed
+- name: be sure python3-libselinux is installed
   package:
-    name: libselinux-python
+    name: python3-libselinux
     state: present
 
 - name: be sure vim is installed

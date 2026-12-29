@@ -1,4 +1,25 @@
 ---
+server_arch: "{{ hostvars['localhost']['ansible_facts']['architecture'] }}"
+server_memory: 4096
+server_cpus: 2
+
+test_system_arch: "{{ hostvars['localhost']['ansible_facts']['architecture'] }}"
+test_system_memory: 4096
+test_system_cpus: 1
+
+centos_distros:
+  - "http://mirror.stream.centos.org/9-stream/BaseOS/{{ test_system_arch }}/os/"
+fedora_distros:
+  - http://download.fedoraproject.org/pub/fedora/linux/releases/43
+  - http://download.fedoraproject.org/pub/fedora/linux/releases/44
+
+netboot_files:
+  x86_64: pxelinux.0
+  aarch64: aarch64/bootaa64.efi
+system_arches:
+  x86_64: [x86_64, i386]
+  aarch64: [aarch64]
+
 network:
   name: beaker
   forward: nat
@@ -13,4 +34,4 @@ network:
   ip_netmask: 255.255.255.0
   dhcp_start: 192.168.120.2
   dhcp_end: 192.168.120.254
-  bootp: { file: 'pxelinux.0', server: '192.168.120.104' }
+  bootp: { file: '{{ netboot_files[test_system_arch] }}', server: '192.168.120.104' }

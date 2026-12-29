@@ -1,41 +1,47 @@
 ---
-- name: install build dependencies
-  command: "yum-builddep -y {{ sandbox.git_repository }}/beaker.spec"
-
 - name: install EPEL
   package:
     name: epel-release
     state: present
 
+- name: copy the spec file
+  copy:
+    src: "{{ sandbox.git_repository }}/beaker.spec"
+    dest: /tmp/beaker.spec
+    mode: "0644"
+
+- name: install build dependencies
+  command: dnf builddep -y /tmp/beaker.spec
+
 - name: install runtime dependencies
   package:
     name:
-      - python-gunicorn
-      - nodejs-less
+      - python3-gunicorn
+      - python3-lesscpy
+      - python3-rcssmin
+      - uglify-js
       - syslinux-tftpboot
       - libvirt-client
-      - bzip2 # firefox dep
-      - gtk3 # firefox dep
-      - libXt # firefox dep
       - openldap-servers
-      - python-gunicorn
-      - python-gssapi
-      - python-qpid-proton
-      - python-mock
-      - python-pwquality
-      - python-isodate
-      - python-kerberos
-      - python-lockfile
-      - python-nose-progressive
-      - python-rdflib
-      - python-requests-kerberos
-      - python-tgexpandingformwidget
-      - selenium-python
-      - uglify-js
+      - openldap-clients
+      - krb5-server
+      - nss_wrapper
+      - lsof
+      - cpio
+      - python3-gssapi
+      - python3-pwquality
+      - python3-isodate
+      - python3-lockfile
+      - python3-rdflib
+      - python3-requests-kerberos
+      - python3-pytest
+      - python3-selenium
+      - chromium
+      - chromedriver
+      - liberation-sans-fonts
       - xorg-x11-server-Xvfb
       - pylint
       - xz  # to import database dumps
-      - rhts-devel # to build task RPMs
       - beakerlib
     state: present
 
@@ -44,16 +50,5 @@
     state: present
     name:
       - git
-      - python-virtualenv
-      - pytest
-      - python-sphinx
-
-- name: Remove firefox package
-  package:
-    name: firefox
-    state: absent
-
-- name: Download Firefox 52 # For selenium compatibility
-  package:
-    name: http://vault.centos.org/7.5.1804/updates/x86_64/Packages/firefox-52.7.3-1.el7.centos.x86_64.rpm
-    state: present
+      - python3-virtualenv
+      - python3-sphinx

@@ -1,13 +1,26 @@
-<domain type='kvm'>
+<domain type='{{ 'kvm' if test_system_arch == ansible_facts['architecture'] else 'qemu' }}'>
   <name>{{ item.name }}</name>
-  <memory unit='KiB'>2097152</memory>
-  <vcpu>1</vcpu>
+  <memory unit='MiB'>{{ test_system_memory }}</memory>
+  <vcpu>{{ test_system_cpus }}</vcpu>
+{% if test_system_arch == 'aarch64' %}
+  <features>
+    <acpi/>
+    <gic version='3'/>
+  </features>
+  <os firmware='efi'>
+    <type arch='aarch64' machine='virt'>hvm</type>
+    <firmware>
+      <feature enabled='no' name='secure-boot'/>
+    </firmware>
+{% else %}
   <os>
     <type arch='x86_64'>hvm</type>
+{% endif %}
     <boot dev='network'/>
     <boot dev='hd'/>
     <bootmenu enable='no'/>
   </os>
+  <cpu mode='{{ 'host-passthrough' if test_system_arch == ansible_facts['architecture'] else 'maximum' }}'/>
   <clock offset='utc'/>
   <on_poweroff>destroy</on_poweroff>
   <on_reboot>restart</on_reboot>
