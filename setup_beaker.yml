@@ -1,10 +1,11 @@
-#This playbook sets up the beaker server and lab controller
+# This playbook sets up the beaker server and lab controller
 ---
-- hosts: localhost
+- name: set up the virtual machines
+  hosts: localhost
   become: true
 
   vars:
-    user_key: "{{ lookup('file', '{{ user_key_path }}') }}"
+    user_key: "{{ lookup('file', user_key_path) }}"
     netinstall_url: http://mirror.centos.org/centos/7/os/x86_64/
     kickstart_repos:
       install: http://mirror.centos.org/centos/7/os/x86_64/
@@ -20,12 +21,12 @@
       prompt: "What is the path to the public ssh key you wish
               to use? If you do not have one at all one can be
               generated with 'mkdir -p ~/.ssh && ssh-keygen'"
-      private: no
+      private: false
       default: "~/.ssh/id_rsa.pub"
     - name: "storage_pool_name"
       prompt: "What is the name of the libvirt storage pool
               you would like to use (virsh pool-list --all)?"
-      private: no
+      private: false
       default: "default"
 
   roles:
@@ -34,7 +35,8 @@
     - { role: serverlc, tags: [serverlc] }
     - { role: test-systems, tags: [systems] }
 
-- hosts: beaker-server-lc.beaker
+- name: set up the Beaker server and lab controller
+  hosts: beaker-server-lc.beaker
   remote_user: root
   vars_files:
     - beaker_vars.yml
@@ -42,11 +44,11 @@
   roles:
     - { role: beaker/common, tags: [serverlc, common] }
     - { role: beaker/setup/repos, tags: [serverlc, repos] }
-    - { role: beaker/setup/database,
-        tags: [database],
-        databases: [ beaker ],
-        users: [{ name: beaker, password: beaker }],
-      }
+    - role: beaker/setup/database
+      tags: [database]
+      databases: [beaker]
+      users:
+        - {name: beaker, password: beaker}
     - { role: beaker/setup/client, tags: [serverlc, client] }
     - { role: beaker/data/labcontroller, tags: [serverlc, labcontroller, data] }
     - { role: beaker/setup/services, tags: [serverlc, services] }

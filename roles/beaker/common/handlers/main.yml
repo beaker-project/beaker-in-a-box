@@ -1,6 +1,8 @@
 ---
 - name: restart beaker services
-  service: name={{ item }} state=restarted
+  service:
+    name: "{{ item }}"
+    state: restarted
   with_items:
     - tftp.socket
     - beaker-proxy

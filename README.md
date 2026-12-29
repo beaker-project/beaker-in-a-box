@@ -6,8 +6,8 @@ also have a spare system capable of KVM virtualization with at least 4GB of RAM 
 
 ## Package Prerequisites
 ```
-ansible >= 2.5
-python3
+ansible >= 15
+python3 >= 3.13
 ```
 ## Setting up Beaker
 

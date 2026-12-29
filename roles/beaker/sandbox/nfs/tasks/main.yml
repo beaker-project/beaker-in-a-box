@@ -1,6 +1,6 @@
 ---
 - name: Create a local user if sssd is not used
-  become: yes
+  become: true
   user:
     name: "{{ nfs.user }}"
     groups: wheel
@@ -8,7 +8,7 @@
   when: not sssd.use
 
 - name: ensure nfs packages are installed
-  become: yes
+  become: true
   package:
     name: "{{ item }}"
     state: present
@@ -17,24 +17,30 @@
     - nfs-utils
 
 - name: enable nfs services to start on boot
-  become: yes
+  become: true
   service:
     name: "{{ item }}"
-    enabled: yes
+    enabled: true
   with_items:
     - rpcbind
     - nfs
 
 - name: configure local NFS export
-  become: yes
-  local_action: lineinfile dest=/etc/exports line="{{ nfs.path }} *.{{ network.name}}(rw)"
+  become: true
+  delegate_to: localhost
+  lineinfile:
+    path: /etc/exports
+    line: "{{ nfs.path }} *.{{ network.name }}(rw)"
 
 - name: locally apply configuration
-  become: yes
-  local_action: service name=nfs state=restarted
+  become: true
+  delegate_to: localhost
+  service:
+    name: nfs
+    state: restarted
 
 - name: Make sure nfs services are running
-  become: yes
+  become: true
   service:
     name: "{{ item }}"
     state: started
@@ -43,16 +49,16 @@
     - nfs
 
 - name: ensure mountable directory is present
-  become: yes
+  become: true
   file:
     path: "{{ nfs.path }}"
     state: directory
-    mode: 700
+    mode: "0700"
     owner: "{{ nfs.user }}"
     group: "{{ nfs.user }}"
 
 - name: mount local NFS home
-  become: yes
+  become: true
   mount:
     name: "{{ nfs.path }}"
     src: "{{ network.ip_address }}:{{ nfs.path }}"

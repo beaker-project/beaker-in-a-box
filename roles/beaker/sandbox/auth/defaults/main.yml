@@ -18,4 +18,3 @@ krb5_config:
   domain_realm:
     - { .example.com: EXAMPLE.COM }
     - { example.com: .COM }
-

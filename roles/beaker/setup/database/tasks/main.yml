@@ -6,14 +6,14 @@
     mysql_service: "rh-mariadb102-mariadb"
     is_scl_server: true
     my_cnf_location: "/etc/opt/rh/rh-mariadb102/my.cnf"
-  when: ansible_distribution in ("RedHat", "CentOS")
+  when: ansible_facts['distribution'] in ("RedHat", "CentOS")
 
 - name: set MariaDB facts on Fedora systems
   set_fact:
     mysql_service: "mariadb"
     is_scl_server: false
     my_cnf_location: "/etc/my.cnf"
-  when: ansible_distribution == "Fedora"
+  when: ansible_facts['distribution'] == "Fedora"
 
 - name: install mariadb-server package
   package:
@@ -48,8 +48,8 @@
     src: my.cnf
     dest: "{{ my_cnf_location }}"
     owner: root
-    mode: 0600
-    backup: yes
+    mode: "0600"
+    backup: true
 
 - name: Create the directory /etc/mysql/conf.d
   file:
@@ -60,20 +60,20 @@
   service:
     name: "{{ mysql_service }}"
     state: started
-    enabled: yes
+    enabled: true
 
 - name: create the beaker database
-  mysql_db:
+  ansible.mysql.mysql_db:
     name: "{{ item }}"
     state: present
   with_items: "{{ databases }}"
 
 - name: create beaker user
-  mysql_user:
+  ansible.mysql.mysql_user:
     name: "{{ item[0].name }}"
     password: "{{ item[0].password }}"
     priv: "{{ item[1] }}.*:ALL,GRANT"
-    append_privs: yes
+    append_privs: true
     state: present
   with_nested:
     - "{{ users }}"
@@ -82,4 +82,3 @@
 - name: initialize beaker database
   command: beaker-init -u {{ beaker_server_admin_user }} -p {{ beaker_server_admin_pass }} -e {{ beaker_server_email }}
   when: beaker_server_admin_user is defined
-

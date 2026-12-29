@@ -5,7 +5,7 @@
   register: tempdir
 
 - name: download task rpms
-  command: wget -r -np -nc -P "{{ tempdir.path }}" https://beaker-project.org/tasks/
+  command: wget -r -np -nc -P "{{ tempdir.path }}" https://beaker-project.org/tasks/  # noqa: command-instead-of-module
 
 - name: find rpms
   shell: ls {{ tempdir.path }}/beaker-project.org/tasks/*.rpm
@@ -22,5 +22,5 @@
 
 - name: remove temporary directory
   file:
-    path={{ tempdir.path }}
-    state=absent
+    path: "{{ tempdir.path }}"
+    state: absent

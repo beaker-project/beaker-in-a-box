@@ -12,11 +12,11 @@ network:
   bootp: { file: 'pxelinux.0', server: '192.168.140.104' }
   autostart: true
 libvirt_domains:
-    - {name: 'beaker-test-vm1.sandbox', ip: '192.168.140.105', mac: '52:54:00:c6:71:8e', cpu: 1}
+  - {name: 'beaker-test-vm1.sandbox', ip: '192.168.140.105', mac: '52:54:00:c6:71:8e', cpu: 1}
 libvirt_volumes:
-- name: beaker-test-vm1.sandbox.img
-  capacity: 10737418240
-  allocation: 10737418240
+  - name: beaker-test-vm1.sandbox.img
+    capacity: 10737418240
+    allocation: 10737418240
 beaker:
   packages: ['MySQL-python']
 #

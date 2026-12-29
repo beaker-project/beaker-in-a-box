@@ -3,11 +3,12 @@
 # playbook is by no means finished yet and can be considered work-in-progress
 # for now.
 ---
-- hosts: localhost
+- name: set up the virtual machines
+  hosts: localhost
   become: true
 
   vars:
-    user_key: "{{ lookup('file', '{{ user_key_path }}') }}"
+    user_key: "{{ lookup('file', user_key_path) }}"
     netinstall_url: http://mirror.centos.org/centos/7/os/x86_64
     kickstart_repos:
       install: http://mirror.centos.org/centos/7/os/x86_64/
@@ -24,12 +25,12 @@
       prompt: "What is the path to the public ssh key you wish
               to use? If you do not have one at all one can be
               generated with 'mkdir -p ~/.ssh && ssh-keygen'"
-      private: no
+      private: false
       default: "~/.ssh/id_rsa.pub"
     - name: "storage_pool_name"
       prompt: "What is the name of the libvirt storage pool
               you would like to use (virsh pool-list --all)?"
-      private: no
+      private: false
       default: "default"
 
 
@@ -40,20 +41,21 @@
     - { role: serverlc, tags: [serverlc] }
     - { role: test-systems, tags: [systems] }
 
-- hosts: beaker-server.sandbox
-  become: yes
+- name: set up the sandbox
+  hosts: beaker-server.sandbox
+  become: true
   become_user: root
   vars_files:
-    -  sandbox_vars.yml
+    - sandbox_vars.yml
 
   roles:
     - { role: beaker/common, tags: [sandbox, common] }
     - { role: beaker/setup/repos, tags: [sandbox, repos] }
-    - { role: beaker/setup/database,
-        tags: [database],
-        databases: [ beaker, beaker_test, beaker_migration_test ],
-        users: [{ name: beaker, password: beaker }],
-      }
+    - role: beaker/setup/database
+      tags: [database]
+      databases: [beaker, beaker_test, beaker_migration_test]
+      users:
+        - {name: beaker, password: beaker}
     - { role: beaker/sandbox/auth, tags: [sssd, auth, sandbox], when: sssd.use}
     - { role: beaker/sandbox/nfs, tags: [nfs, sandbox], when: nfs.use }
     - { role: beaker/sandbox/packages, tags: [packages, dependencies], when: sandbox.git_repository is defined }

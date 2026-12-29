@@ -10,43 +10,43 @@
 - name: install runtime dependencies
   package:
     name:
-        - python-gunicorn
-        - nodejs-less
-        - syslinux-tftpboot
-        - libvirt-client
-        - bzip2 # firefox dep
-        - gtk3 # firefox dep
-        - libXt # firefox dep
-        - openldap-servers
-        - python-gunicorn
-        - python-gssapi
-        - python-qpid-proton
-        - python-mock
-        - python-pwquality
-        - python-isodate
-        - python-kerberos
-        - python-lockfile
-        - python-nose-progressive
-        - python-rdflib
-        - python-requests-kerberos
-        - python-tgexpandingformwidget
-        - selenium-python
-        - uglify-js
-        - xorg-x11-server-Xvfb
-        - pylint
-        - xz  # to import database dumps
-        - rhts-devel # to build task RPMs
-        - beakerlib
+      - python-gunicorn
+      - nodejs-less
+      - syslinux-tftpboot
+      - libvirt-client
+      - bzip2 # firefox dep
+      - gtk3 # firefox dep
+      - libXt # firefox dep
+      - openldap-servers
+      - python-gunicorn
+      - python-gssapi
+      - python-qpid-proton
+      - python-mock
+      - python-pwquality
+      - python-isodate
+      - python-kerberos
+      - python-lockfile
+      - python-nose-progressive
+      - python-rdflib
+      - python-requests-kerberos
+      - python-tgexpandingformwidget
+      - selenium-python
+      - uglify-js
+      - xorg-x11-server-Xvfb
+      - pylint
+      - xz  # to import database dumps
+      - rhts-devel # to build task RPMs
+      - beakerlib
     state: present
 
 - name: install auxiliary tools
   package:
     state: present
     name:
-        - git
-        - python-virtualenv
-        - pytest
-        - python-sphinx
+      - git
+      - python-virtualenv
+      - pytest
+      - python-sphinx
 
 - name: Remove firefox package
   package:
